@@ -9,6 +9,7 @@ export default defineConfig(({ command }) => {
   process.env.NODE_ENV = isDev ? 'development' : 'production';
 
   return {
+    base: '//romandevelopergit',
     plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
     resolve: {
       alias: {
