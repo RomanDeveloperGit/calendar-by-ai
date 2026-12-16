@@ -15,7 +15,7 @@
     "test": "echo \"TODO: тесты ещё не настроены, шаг пропущен\" && exit 0",
     "start:local": "cross-env APP_ENV=local PORT=3000 API_ORIGIN=http://localhost:8080 vite",
     "start:int": "docker build -t frontend-react-template . && docker run --rm --name frontend-react-template -e PORT=80 -e API_ORIGIN=http://localhost:8080 -p 3000:80 frontend-react-template",
-    "build": "tsc -b && vite build"
+    "build": "tsc -b && vite build && cp dist/index.html dist/404.html"
   },
   "dependencies": {
     "@js-temporal/polyfill": "^0.5.1",
