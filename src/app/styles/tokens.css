@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+
+  /* Фоны */
+  --color-bg: #120e12;
+  --color-bg-subtle: #161014;
+  --color-surface: #181318;
+  --color-surface-hover: #1f1820;
+  --color-surface-active: #261e28;
+  --color-overlay: rgb(10 7 10 / 72%);
+
+  /* Текст */
+  --color-text: #f0e6ea;
+  --color-text-secondary: #b9a9b1;
+  --color-text-muted: #94858d;
+
+  /* Границы */
+  --color-border-subtle: #251c22;
+  --color-border: #332630;
+  --color-border-strong: #4a3642;
+  --color-border-control: #6f5a68;
+
+  /* Акцент */
+  --color-accent: #f27f99;
+  --color-accent-hover: #f58aa3;
+  --color-accent-active: #e56f8a;
+  --color-accent-soft: rgb(242 127 153 / 12%);
+  --color-accent-softer: rgb(242 127 153 / 6%);
+  --color-accent-glow: rgb(242 127 153 / 18%);
+  --color-on-accent: #2e1019;
+
+  /* Тёплый вторичный акцент */
+  --color-accent-warm: #ff8b5e;
+  --color-accent-warm-hover: #ff9d76;
+  --color-accent-warm-soft: rgb(255 139 94 / 12%);
+  --color-accent-warm-softer: rgb(255 139 94 / 6%);
+  --color-on-accent-warm: #2a1208;
+
+  /* Семантика */
+  --color-success: #6fd6a5;
+  --color-success-soft: rgb(111 214 165 / 12%);
+  --color-warning: #f3c15c;
+  --color-warning-soft: rgb(243 193 92 / 12%);
+  --color-danger: #ff6b81;
+  --color-danger-hover: #ff8497;
+  --color-danger-active: #e5596f;
+  --color-danger-soft: rgb(255 107 129 / 12%);
+  --color-danger-soft-hover: rgb(255 107 129 / 18%);
+  --color-danger-soft-active: rgb(255 107 129 / 24%);
+  --color-on-danger: #2a0f10;
+  --color-info: #9aa8ff;
+  --color-info-soft: rgb(154 168 255 / 12%);
+
+  /* Типографика */
+  --font-display: 'Instrument Serif', georgia, 'Times New Roman', serif;
+  --font-sans:
+    'Inter', 'SF Pro Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Шкала расстояний */
+  --gap-0: 0;
+  --gap-2: 2px;
+  --gap-4: 4px;
+  --gap-8: 8px;
+  --gap-12: 12px;
+  --gap-16: 16px;
+  --gap-20: 20px;
+  --gap-24: 24px;
+  --gap-32: 32px;
+  --gap-40: 40px;
+  --gap-48: 48px;
+  --gap-56: 56px;
+  --gap-64: 64px;
+  --gap-72: 72px;
+  --gap-80: 80px;
+  --gap-96: 96px;
+  --gap-128: 128px;
+
+  /* Радиусы */
+  --radius-6: 6px;
+  --radius-10: 10px;
+  --radius-14: 14px;
+  --radius-20: 20px;
+  --radius-full: 999px;
+  --radius-control-8: 8px;
+  --radius-control-10: 10px;
+  --radius-control-12: 12px;
+  --radius-control-14: 14px;
+
+  /* Тени */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 24px 64px rgb(0 0 0 / 50%);
+  --shadow-accent: 0 8px 30px var(--color-accent-glow);
+  --highlight-top: inset 0 1px 0 rgb(255 255 255 / 4%);
+
+  /* Движение */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 260ms;
+  --duration-overlay: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Раскладка */
+  --page-max: 1200px;
+  --reading-max: 68ch;
+  --control-32: 32px;
+  --control-40: 40px;
+  --control-48: 48px;
+  --control-56: 56px;
+
+  /* Слои */
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-tooltip: 60;
+}

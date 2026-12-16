@@ -1,0 +1,117 @@
+.viewport {
+  position: fixed;
+  left: var(--gap-16);
+  right: var(--gap-16);
+  bottom: var(--gap-16);
+  z-index: var(--z-toast);
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--gap-8);
+
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-12);
+
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  line-height: var(--leading-normal);
+
+  background: var(--color-surface-hover);
+  box-shadow: var(--highlight-top), var(--shadow-md);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-info);
+  border-radius: var(--radius-14);
+  pointer-events: auto;
+
+  padding: var(--gap-12) var(--gap-12) var(--gap-12) var(--gap-16);
+  animation: toast-in var(--duration-base) var(--ease-standard);
+}
+
+.toast[data-kind='success'] {
+  border-left-color: var(--color-success);
+}
+
+.toast[data-kind='error'] {
+  border-left-color: var(--color-danger);
+}
+
+.message {
+  min-width: 0;
+
+  flex: 1 1 auto;
+
+  overflow-wrap: anywhere;
+}
+
+.close {
+  width: var(--control-32);
+  height: var(--control-32);
+
+  display: grid;
+  flex: none;
+  place-items: center;
+
+  color: var(--color-text-muted);
+
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  padding: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    color: var(--color-text);
+
+    background: var(--color-surface-active);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (width >= 640px) {
+  .viewport {
+    left: auto;
+    right: var(--gap-24);
+    bottom: var(--gap-24);
+
+    width: min(360px, 100% - var(--gap-48));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+    transition: none;
+  }
+
+  .close {
+    transition: none;
+  }
+}

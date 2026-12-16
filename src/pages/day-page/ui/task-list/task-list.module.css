@@ -1,0 +1,120 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.slot {
+  position: relative;
+
+  display: grid;
+  align-items: start;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: var(--gap-12);
+}
+
+.hour {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  line-height: 1;
+  letter-spacing: 0.02em;
+
+  padding-top: var(--gap-12);
+}
+
+.slotBody {
+  position: relative;
+
+  min-width: 0;
+  min-height: 36px;
+
+  padding-top: var(--gap-8);
+  padding-left: var(--gap-12);
+}
+
+.slotBody::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  content: '';
+
+  border-left: 1px solid var(--color-border);
+}
+
+.slotBody::after {
+  position: absolute;
+  top: 18px;
+  left: -3px;
+
+  content: '';
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--color-border-strong);
+  box-shadow: 0 0 0 3px var(--color-surface);
+  border-radius: var(--radius-full);
+}
+
+.slot:not(:last-child) .slotBody {
+  padding-bottom: var(--gap-12);
+}
+
+.slot:not([data-empty]) .slotBody::after {
+  background: var(--color-accent);
+}
+
+.slotEmpty {
+  width: 100%;
+  height: 1px;
+
+  display: block;
+
+  background: var(--color-border-subtle);
+  border-radius: var(--radius-full);
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-8);
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-4);
+
+  text-align: center;
+
+  background: var(--color-surface-hover);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-14);
+
+  padding: var(--gap-24) var(--gap-16);
+}
+
+.emptyTitle {
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: var(--leading-snug);
+}
+
+.emptyText {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
