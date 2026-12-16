@@ -229,6 +229,26 @@
   border-color: var(--color-danger);
 }
 
+.duration {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.duration .input {
+  padding-right: 44px;
+}
+
+.suffix {
+  position: absolute;
+  right: var(--gap-12);
+
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
 .error {
   font-size: var(--text-xs);
   color: var(--color-danger);
@@ -295,7 +315,7 @@
 
 @media (width >= 480px) {
   .editRow {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 

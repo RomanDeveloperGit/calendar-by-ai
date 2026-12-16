@@ -2,7 +2,14 @@ import type { FormEvent } from 'react';
 import { useState } from 'react';
 
 import type { Task, TaskEditDraft } from '@/entities/task';
-import { taskEditSchema } from '@/entities/task';
+import {
+  formatTaskDuration,
+  formatTaskTimeRange,
+  getTaskEndTime,
+  MAX_TASK_DURATION_MINUTES,
+  MIN_TASK_DURATION_MINUTES,
+  taskEditSchema,
+} from '@/entities/task';
 
 import styles from './task-row.module.css';
 
@@ -17,6 +24,7 @@ type EditErrors = {
   title?: string;
   time?: string;
   date?: string;
+  durationMinutes?: string;
 };
 
 type TaskEditFormProps = {
@@ -35,12 +43,20 @@ const TaskEditForm = ({
   const [title, setTitle] = useState(task.title);
   const [time, setTime] = useState(task.time);
   const [date, setDate] = useState(dateKey);
+  const [durationMinutes, setDurationMinutes] = useState(
+    String(task.durationMinutes),
+  );
   const [errors, setErrors] = useState<EditErrors>({});
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const result = taskEditSchema.safeParse({ title, time, date });
+    const result = taskEditSchema.safeParse({
+      title,
+      time,
+      date,
+      durationMinutes,
+    });
 
     if (!result.success) {
       const nextErrors: EditErrors = {};
@@ -54,6 +70,9 @@ const TaskEditForm = ({
         }
         if (field === 'date' && !nextErrors.date) {
           nextErrors.date = issue.message;
+        }
+        if (field === 'durationMinutes' && !nextErrors.durationMinutes) {
+          nextErrors.durationMinutes = issue.message;
         }
       }
       setErrors(nextErrors);
@@ -145,6 +164,46 @@ const TaskEditForm = ({
             </p>
           )}
         </div>
+
+        <div className={styles.editField}>
+          <label
+            className={styles.editLabel}
+            htmlFor={`edit-duration-${task.id}`}
+          >
+            Длительность
+          </label>
+          <div className={styles.duration}>
+            <input
+              id={`edit-duration-${task.id}`}
+              className={styles.input}
+              type="number"
+              inputMode="numeric"
+              min={MIN_TASK_DURATION_MINUTES}
+              max={MAX_TASK_DURATION_MINUTES}
+              step={5}
+              value={durationMinutes}
+              aria-invalid={errors.durationMinutes ? true : undefined}
+              aria-describedby={
+                errors.durationMinutes
+                  ? `edit-duration-error-${task.id}`
+                  : undefined
+              }
+              onChange={(event) => setDurationMinutes(event.target.value)}
+            />
+            <span className={styles.suffix} aria-hidden="true">
+              мин
+            </span>
+          </div>
+          {errors.durationMinutes && (
+            <p
+              id={`edit-duration-error-${task.id}`}
+              className={styles.error}
+              role="alert"
+            >
+              {errors.durationMinutes}
+            </p>
+          )}
+        </div>
       </div>
 
       <div className={styles.editActions}>
@@ -166,7 +225,13 @@ export const TaskRow = ({ dateKey, task, onToggle, onSave }: TaskRowProps) => {
     <li className={styles.row} data-done={task.isDone || undefined}>
       <div className={styles.body}>
         <div className={styles.head}>
-          <time className={styles.time}>{task.time}</time>
+          <time
+            className={styles.time}
+            dateTime={task.time}
+            aria-label={`С ${task.time} до ${getTaskEndTime(task.time, task.durationMinutes)}, ${formatTaskDuration(task.durationMinutes)}`}
+          >
+            {formatTaskTimeRange(task)}
+          </time>
 
           <button
             type="button"

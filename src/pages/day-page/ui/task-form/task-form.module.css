@@ -64,6 +64,26 @@
   border-color: var(--color-danger);
 }
 
+.duration {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.duration .input {
+  padding-right: 44px;
+}
+
+.suffix {
+  position: absolute;
+  right: var(--gap-12);
+
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
 .error {
   font-size: var(--text-xs);
   color: var(--color-danger);
@@ -73,13 +93,23 @@
 .submit {
   height: var(--control-40);
 
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--gap-8);
+
   font-size: var(--text-base);
 
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--color-on-accent);
 
-  background: var(--color-accent);
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-hover),
+    var(--color-accent)
+  );
+  box-shadow: var(--shadow-accent), var(--highlight-top);
   border: 1px solid transparent;
   border-radius: var(--radius-full);
   cursor: pointer;
@@ -87,7 +117,12 @@
   padding: 0 var(--gap-20);
   transition:
     background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
+}
+
+.submit svg {
+  flex: none;
 }
 
 .submit:focus-visible {
@@ -97,35 +132,43 @@
 
 @media (hover: hover) {
   .submit:hover {
-    background: var(--color-accent-hover);
+    box-shadow:
+      0 10px 34px var(--color-accent-glow),
+      var(--highlight-top);
+
+    transform: translateY(-1px);
   }
 }
 
 .submit:active {
   background: var(--color-accent-active);
+  box-shadow: var(--shadow-sm);
 
-  transform: translateY(1px);
+  transform: translateY(0);
 }
 
 @media (width >= 560px) {
   .form {
-    flex-direction: row;
-    align-items: flex-start;
+    display: grid;
+    align-items: start;
+    grid-template-columns: 132px 132px minmax(0, 1fr);
+    gap: var(--gap-12);
 
     padding: var(--gap-16);
   }
 
   .fields {
-    flex: 1 1 auto;
+    display: contents;
+  }
 
-    align-items: start;
-    grid-template-columns: minmax(0, 1fr) 120px;
+  .titleField {
+    grid-column: 1 / -1;
   }
 
   .submit {
-    flex: none;
+    place-self: start end;
 
-    margin-top: 20px;
+    margin-top: 22px;
   }
 }
 

@@ -1,7 +1,13 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 
-import { type TaskDraft, taskDraftSchema } from '@/entities/task';
+import {
+  DEFAULT_TASK_DURATION_MINUTES,
+  MAX_TASK_DURATION_MINUTES,
+  MIN_TASK_DURATION_MINUTES,
+  type TaskDraft,
+  taskDraftSchema,
+} from '@/entities/task';
 
 import { DEFAULT_TASK_TIME } from '../../lib/day';
 
@@ -14,17 +20,25 @@ type TaskFormProps = {
 type FormErrors = {
   title?: string;
   time?: string;
+  durationMinutes?: string;
 };
 
 export const TaskForm = ({ onSubmit }: TaskFormProps) => {
   const [title, setTitle] = useState('');
   const [time, setTime] = useState(DEFAULT_TASK_TIME);
+  const [durationMinutes, setDurationMinutes] = useState(
+    String(DEFAULT_TASK_DURATION_MINUTES),
+  );
   const [errors, setErrors] = useState<FormErrors>({});
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const result = taskDraftSchema.safeParse({ title, time });
+    const result = taskDraftSchema.safeParse({
+      title,
+      time,
+      durationMinutes,
+    });
 
     if (!result.success) {
       const nextErrors: FormErrors = {};
@@ -35,6 +49,9 @@ export const TaskForm = ({ onSubmit }: TaskFormProps) => {
         }
         if (field === 'time' && !nextErrors.time) {
           nextErrors.time = issue.message;
+        }
+        if (field === 'durationMinutes' && !nextErrors.durationMinutes) {
+          nextErrors.durationMinutes = issue.message;
         }
       }
       setErrors(nextErrors);
@@ -49,7 +66,7 @@ export const TaskForm = ({ onSubmit }: TaskFormProps) => {
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.fields}>
-        <div className={styles.field}>
+        <div className={`${styles.field} ${styles.titleField}`}>
           <label className={styles.label} htmlFor="task-title">
             Дело
           </label>
@@ -90,10 +107,55 @@ export const TaskForm = ({ onSubmit }: TaskFormProps) => {
             </p>
           )}
         </div>
+
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="task-duration">
+            Длительность
+          </label>
+          <div className={styles.duration}>
+            <input
+              id="task-duration"
+              className={styles.input}
+              type="number"
+              inputMode="numeric"
+              min={MIN_TASK_DURATION_MINUTES}
+              max={MAX_TASK_DURATION_MINUTES}
+              step={5}
+              value={durationMinutes}
+              aria-invalid={errors.durationMinutes ? true : undefined}
+              aria-describedby={
+                errors.durationMinutes ? 'task-duration-error' : undefined
+              }
+              onChange={(event) => setDurationMinutes(event.target.value)}
+            />
+            <span className={styles.suffix} aria-hidden="true">
+              мин
+            </span>
+          </div>
+          {errors.durationMinutes && (
+            <p id="task-duration-error" className={styles.error} role="alert">
+              {errors.durationMinutes}
+            </p>
+          )}
+        </div>
       </div>
 
       <button type="submit" className={styles.submit}>
-        Добавить
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M8 3.5V12.5M3.5 8H12.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span>Добавить</span>
       </button>
     </form>
   );

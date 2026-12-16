@@ -21,10 +21,11 @@ export type TaskMoved = {
 const toMessage = (error: unknown, fallback: string) =>
   error instanceof Error && error.message ? error.message : fallback;
 
-const createTask = (title: string, time: string): Task => ({
+const createTask = (draft: TaskDraft): Task => ({
   id: crypto.randomUUID(),
-  title,
-  time,
+  title: draft.title,
+  time: draft.time,
+  durationMinutes: draft.durationMinutes,
   isDone: false,
   rescheduleCount: 0,
   createdAt: Date.now(),
@@ -51,10 +52,7 @@ export const loadDayFx = createEffect(async (dateKey: string) => ({
 export const createTaskFx = createEffect(
   async (params: { dateKey: string; draft: TaskDraft }) => {
     const tasks = await taskStorage.readDay(params.dateKey);
-    const next = sortTasks([
-      ...tasks,
-      createTask(params.draft.title, params.draft.time),
-    ]);
+    const next = sortTasks([...tasks, createTask(params.draft)]);
     await taskStorage.writeDay(params.dateKey, next);
 
     return { dateKey: params.dateKey, tasks: next };
@@ -90,6 +88,7 @@ export const updateTaskFx = createEffect(
       ...target,
       title: params.draft.title,
       time: params.draft.time,
+      durationMinutes: params.draft.durationMinutes,
     };
 
     if (params.draft.date === params.dateKey) {

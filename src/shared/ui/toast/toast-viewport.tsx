@@ -11,10 +11,11 @@ import {
 
 import styles from './toast-viewport.module.css';
 
+// Любое уведомление должно оставаться на экране не меньше 5 секунд.
 const AUTO_DISMISS_MS: Record<ToastKind, number> = {
-  info: 4000,
-  success: 3500,
-  error: 6000,
+  info: 6500,
+  success: 6000,
+  error: 9000,
 };
 
 type ToastItemProps = {
