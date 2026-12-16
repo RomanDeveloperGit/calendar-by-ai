@@ -115,24 +115,26 @@ export const DayPage = () => {
             </div>
           </div>
 
-          <div className={styles.titleGroup}>
-            <div className={styles.subtitleRow}>
-              <span className={styles.subtitle}>Дела на день</span>
-              {isToday && (
-                <span className={styles.todayBadge}>
-                  <DayTodayIcon />
-                  Сегодня
-                </span>
-              )}
+          <div className={styles.titleRow}>
+            <div className={styles.titleGroup}>
+              <div className={styles.subtitleRow}>
+                <span className={styles.subtitle}>Дела на день</span>
+                {isToday && (
+                  <span className={styles.todayBadge}>
+                    <DayTodayIcon />
+                    Сегодня
+                  </span>
+                )}
+              </div>
+              <h1 className={styles.title}>{formatDayTitle(date)}</h1>
             </div>
-            <h1 className={styles.title}>{formatDayTitle(date)}</h1>
+
+            <TaskForm
+              key={date}
+              onSubmit={(draft) => taskCreated({ dateKey: date, draft })}
+            />
           </div>
         </header>
-
-        <TaskForm
-          key={date}
-          onSubmit={(draft) => taskCreated({ dateKey: date, draft })}
-        />
 
         {$saveError && (
           <div className={styles.notice} role="alert">

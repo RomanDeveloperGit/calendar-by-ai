@@ -233,29 +233,6 @@ export const TaskRow = ({ dateKey, task, onToggle, onSave }: TaskRowProps) => {
             {formatTaskTimeRange(task)}
           </time>
 
-          <button
-            type="button"
-            className={styles.status}
-            data-done={task.isDone || undefined}
-            aria-pressed={task.isDone}
-            title={
-              task.isDone
-                ? 'Снять отметку о выполнении'
-                : 'Отметить выполненным'
-            }
-            onClick={() => {
-              setIsEditing(false);
-              onToggle();
-            }}
-          >
-            <span className={styles.statusMark} aria-hidden="true" />
-            {task.isDone ? 'Выполнено' : 'Не выполнено'}
-          </button>
-        </div>
-
-        <p className={styles.title}>{task.title}</p>
-
-        <div className={styles.meta}>
           {task.rescheduleCount > 0 && (
             <span
               className={styles.counter}
@@ -265,16 +242,76 @@ export const TaskRow = ({ dateKey, task, onToggle, onSave }: TaskRowProps) => {
             </span>
           )}
 
-          {!isEditing && !task.isDone && (
+          <div className={styles.headActions}>
             <button
               type="button"
               className={styles.editButton}
+              data-hidden={isEditing || task.isDone || undefined}
+              aria-label="Изменить"
+              title="Изменить дело"
               onClick={() => setIsEditing(true)}
             >
-              Изменить
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16.6 3.9a2.4 2.4 0 0 1 3.5 3.5L7.6 19.9l-4.6 1.1 1.1-4.6L16.6 3.9Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M14.5 6L18 9.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
-          )}
+
+            <button
+              type="button"
+              className={styles.status}
+              data-done={task.isDone || undefined}
+              aria-pressed={task.isDone}
+              aria-label="Выполнено"
+              title={
+                task.isDone
+                  ? 'Снять отметку о выполнении'
+                  : 'Отметить выполненным'
+              }
+              onClick={() => {
+                setIsEditing(false);
+                onToggle();
+              }}
+            >
+              <span className={styles.statusMark} aria-hidden="true">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 6.2L5 8.7L9.5 3.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </button>
+          </div>
         </div>
+
+        <p className={styles.title}>{task.title}</p>
       </div>
 
       {isEditing && !task.isDone && (

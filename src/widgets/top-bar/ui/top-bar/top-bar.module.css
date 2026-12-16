@@ -17,35 +17,60 @@
   width: 100%;
   max-width: 640px;
 
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
   align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap-8);
 
   padding: 0 var(--gap-16);
 }
 
-.slot {
-  min-width: 0;
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gap-8);
+.slot,
+.actions {
+  display: contents;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gap-8);
+.inner > .slot > :not(dialog),
+.inner > .actions > :not(dialog) {
+  width: 100%;
+}
 
-  margin-left: auto;
+.inner:has(> .slot:empty) > .actions > :first-child {
+  grid-column: 1 / -1;
 }
 
 @media (width >= 640px) {
   .inner {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+
     padding: 0 var(--gap-24);
+  }
+
+  .slot {
+    min-width: 0;
+
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--gap-8);
+  }
+
+  .actions {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--gap-8);
+
+    margin-left: auto;
+  }
+
+  .inner > .slot > :not(dialog),
+  .inner > .actions > :not(dialog) {
+    width: auto;
   }
 }

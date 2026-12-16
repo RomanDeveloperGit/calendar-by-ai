@@ -10,7 +10,6 @@ import {
   reminderSettingsChanged,
   remindersPermissionRequested,
   settingsDialogClosed,
-  settingsDialogOpened,
 } from '@/entities/task';
 
 import styles from './notification-settings.module.css';
@@ -58,14 +57,12 @@ const END_SETTINGS: SettingDescriptor[] = [
 ];
 
 export const NotificationSettingsButton = () => {
-  const openSettings = useUnit(settingsDialogOpened);
-
   return (
     <button
       type="button"
       className={styles.trigger}
-      title="Настройки напоминаний"
-      onClick={() => openSettings()}
+      disabled
+      title="Напоминания временно недоступны"
     >
       <svg
         width="16"

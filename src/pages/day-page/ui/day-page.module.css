@@ -156,6 +156,13 @@
   transform: translateY(1px);
 }
 
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gap-12);
+}
+
 .titleGroup {
   min-width: 0;
 
@@ -201,7 +208,7 @@
 .title {
   overflow-wrap: anywhere;
 
-  font-size: var(--text-2xl);
+  font-size: clamp(1.0625rem, 5.625vw, var(--text-3xl));
   font-family: var(--font-display);
   font-weight: 500;
   color: var(--color-text);
@@ -303,9 +310,5 @@
     gap: var(--gap-20);
 
     padding: var(--gap-24);
-  }
-
-  .title {
-    font-size: var(--text-3xl);
   }
 }

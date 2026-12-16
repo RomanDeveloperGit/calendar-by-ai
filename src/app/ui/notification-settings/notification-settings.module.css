@@ -28,8 +28,13 @@
   outline-offset: 2px;
 }
 
+.trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 @media (hover: hover) {
-  .trigger:hover {
+  .trigger:not(:disabled):hover {
     color: var(--color-text);
 
     background: var(--color-surface-active);
@@ -37,7 +42,7 @@
   }
 }
 
-.trigger:active {
+.trigger:not(:disabled):active {
   transform: translateY(1px);
 }
 

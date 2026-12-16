@@ -23,7 +23,7 @@ export const TaskList = ({
       <div className={styles.empty}>
         <p className={styles.emptyTitle}>На этот день дел пока нет</p>
         <p className={styles.emptyText}>
-          Добавьте первое дело выше — оно сразу появится в расписании.
+          Добавьте первое дело — оно сразу появится в расписании.
         </p>
       </div>
     );

@@ -1,13 +1,104 @@
+.trigger {
+  width: var(--control-40);
+  height: var(--control-40);
+
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--color-on-accent);
+
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-hover),
+    var(--color-accent)
+  );
+  box-shadow: var(--shadow-accent), var(--highlight-top);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  padding: 0;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.trigger svg {
+  flex: none;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .trigger:hover {
+    box-shadow:
+      0 10px 34px var(--color-accent-glow),
+      var(--highlight-top);
+
+    transform: translateY(-1px);
+  }
+}
+
+.trigger:active {
+  background: var(--color-accent-active);
+  box-shadow: var(--shadow-sm);
+
+  transform: translateY(0);
+}
+
+.dialog {
+  width: min(100% - var(--gap-32), 420px);
+  max-width: none;
+  max-height: calc(100% - var(--gap-32));
+
+  color: var(--color-text);
+
+  background: var(--color-surface);
+  box-shadow: var(--highlight-top), var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-20);
+
+  padding: 0;
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+
+  backdrop-filter: blur(4px);
+}
+
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-12);
+  gap: var(--gap-16);
 
-  background: var(--color-surface-hover);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-14);
+  padding: var(--gap-20);
+}
 
-  padding: var(--gap-12);
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-8);
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text);
+  line-height: var(--leading-snug);
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
 }
 
 .fields {
@@ -38,7 +129,7 @@
   font-size: var(--text-base);
   color: var(--color-text);
 
-  background: var(--color-surface);
+  background: var(--color-surface-hover);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control-10);
   outline: none;
@@ -90,90 +181,95 @@
   line-height: var(--leading-snug);
 }
 
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--gap-8);
+}
+
+.cancel {
+  height: var(--control-40);
+
+  display: inline-flex;
+  align-items: center;
+
+  font-size: var(--text-sm);
+
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+
+  padding: 0 var(--gap-16);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
 .submit {
   height: var(--control-40);
 
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: var(--gap-8);
 
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
 
   font-family: var(--font-sans);
   font-weight: 600;
   color: var(--color-on-accent);
 
-  background: linear-gradient(
-    180deg,
-    var(--color-accent-hover),
-    var(--color-accent)
-  );
-  box-shadow: var(--shadow-accent), var(--highlight-top);
+  background: var(--color-accent);
   border: 1px solid transparent;
   border-radius: var(--radius-full);
   cursor: pointer;
 
   padding: 0 var(--gap-20);
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.submit svg {
-  flex: none;
-}
-
+.cancel:focus-visible,
 .submit:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 @media (hover: hover) {
-  .submit:hover {
-    box-shadow:
-      0 10px 34px var(--color-accent-glow),
-      var(--highlight-top);
+  .cancel:hover {
+    color: var(--color-text);
 
-    transform: translateY(-1px);
+    background: var(--color-surface-active);
+  }
+
+  .submit:hover {
+    background: var(--color-accent-hover);
   }
 }
 
 .submit:active {
   background: var(--color-accent-active);
-  box-shadow: var(--shadow-sm);
-
-  transform: translateY(0);
 }
 
-@media (width >= 560px) {
-  .form {
-    display: grid;
-    align-items: start;
-    grid-template-columns: 132px 132px minmax(0, 1fr);
-    gap: var(--gap-12);
-
-    padding: var(--gap-16);
-  }
-
+@media (width >= 460px) {
   .fields {
-    display: contents;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-12);
   }
 
   .titleField {
     grid-column: 1 / -1;
   }
-
-  .submit {
-    place-self: start end;
-
-    margin-top: 22px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .trigger,
   .input,
+  .cancel,
   .submit {
     transition: none;
   }
