@@ -9,7 +9,7 @@ export default defineConfig(({ command }) => {
   process.env.NODE_ENV = isDev ? 'development' : 'production';
 
   return {
-    base: '//calendar-by-ai',
+    base: '/calendar-by-ai/',
     plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
     resolve: {
       alias: {
