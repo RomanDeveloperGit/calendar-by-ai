@@ -1,3 +1,10 @@
+# 1.0.0 (2026-12-16)
+
+
+### Features
+
+* init ([22f03b3](https://github.com/RomanDeveloperGit/calendar-by-ai/commit/22f03b32e4547856abe2ad2a7fd1cb1ba75df204))
+
 ## [1.0.2](https://github.com/RomanDeveloperGit/frontend-react-template/compare/v1.0.1...v1.0.2) (2026-12-15)
 
 
