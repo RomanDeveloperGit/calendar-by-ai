@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/RomanDeveloperGit/calendar-by-ai/compare/v1.0.0...v1.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* add dist ([5cdad45](https://github.com/RomanDeveloperGit/calendar-by-ai/commit/5cdad458874939dba0e14858fc672c8298148540))
+
 # 1.0.0 (2026-12-16)
 
 
