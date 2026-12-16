@@ -18,7 +18,6 @@ import {
 } from '../lib/day';
 import {
   $day as _day,
-  $movedTask as _movedTask,
   $saveError as _saveError,
   dayClearRequested as _dayClearRequested,
   pageLeft as _pageLeft,
@@ -42,7 +41,6 @@ export const DayPage = () => {
   const [
     $day,
     $saveError,
-    $movedTask,
     pageMounted,
     pageLeft,
     retryClicked,
@@ -54,7 +52,6 @@ export const DayPage = () => {
   ] = useUnit([
     _day,
     _saveError,
-    _movedTask,
     _pageMounted,
     _pageLeft,
     _retryClicked,
@@ -147,20 +144,6 @@ export const DayPage = () => {
             >
               Закрыть
             </button>
-          </div>
-        )}
-
-        {$movedTask && $movedTask.fromDateKey === date && (
-          <div className={styles.notice} role="status">
-            <span>
-              Дело перенесено на{' '}
-              <Link
-                to={dayRoute($movedTask.toDateKey)}
-                className={styles.noticeLink}
-              >
-                {formatDayTitle($movedTask.toDateKey)}
-              </Link>
-            </span>
           </div>
         )}
 

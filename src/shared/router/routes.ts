@@ -5,7 +5,8 @@ import { formatDateKey } from '@/shared/lib';
  * чтобы редиректы между страницами не расходились с конфигурацией роутера.
  */
 export const ROUTES = {
-  home: '/',
+  index: '/',
+  calendar: '/calendar',
   day: '/day/:date',
 } as const;
 
@@ -17,6 +18,6 @@ export const dayRoute = (date: Date | string) =>
   `/day/${typeof date === 'string' ? date : formatDateKey(date)}` as const;
 
 export const monthRoute = (date: Date | string) =>
-  `/?${MONTH_DATE_PARAM}=${typeof date === 'string' ? date : formatDateKey(date)}` as const;
+  `${ROUTES.calendar}?${MONTH_DATE_PARAM}=${typeof date === 'string' ? date : formatDateKey(date)}` as const;
 
 export const DAY_ROUTE_PATTERN = 'day/:date';

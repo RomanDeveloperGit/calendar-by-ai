@@ -1,66 +1,91 @@
+import { Link } from 'react-router';
+
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
-  ZoomOutIcon,
 } from '../calendar-icon/calendar-icon';
 
 import styles from './calendar-toolbar.module.css';
 
 type CalendarToolbarProps = {
   title: string;
+  navLabel: string;
   onPrev: () => void;
   onNext: () => void;
   prevLabel: string;
   nextLabel: string;
-  onAction?: () => void;
-  actionLabel?: string;
+  zoomOutLabel: string;
+  zoomOutAriaLabel: string;
+  zoomOutTo?: string;
+  onZoomOut?: () => void;
 };
 
 export const CalendarToolbar = ({
   title,
+  navLabel,
   onPrev,
   onNext,
   prevLabel,
   nextLabel,
-  onAction,
-  actionLabel,
+  zoomOutLabel,
+  zoomOutAriaLabel,
+  zoomOutTo,
+  onZoomOut,
 }: CalendarToolbarProps) => {
-  return (
-    <header className={styles.toolbar}>
-      <button
-        type="button"
-        className={styles.arrow}
-        onClick={onPrev}
-        aria-label={prevLabel}
-      >
-        <ChevronLeftIcon />
-      </button>
+  const zoomOutContent = (
+    <>
+      <span aria-hidden="true">←</span>
+      <span>{zoomOutLabel}</span>
+    </>
+  );
 
-      <div className={styles.titleGroup}>
-        <h1 className={styles.title}>{title}</h1>
-        <div className={styles.actions}>
-          {onAction && actionLabel && (
-            <button
-              type="button"
-              className={styles.action}
-              onClick={onAction}
-              aria-label={actionLabel}
-            >
-              <ZoomOutIcon />
-              <span>Год</span>
-            </button>
-          )}
-        </div>
+  return (
+    <header className={styles.header}>
+      <div className={styles.toolbar}>
+        {zoomOutTo ? (
+          <Link
+            to={zoomOutTo}
+            className={styles.zoomOut}
+            aria-label={zoomOutAriaLabel}
+            title={zoomOutAriaLabel}
+          >
+            {zoomOutContent}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className={styles.zoomOut}
+            onClick={onZoomOut}
+            aria-label={zoomOutAriaLabel}
+            title={zoomOutAriaLabel}
+          >
+            {zoomOutContent}
+          </button>
+        )}
+
+        <nav className={styles.nav} aria-label={navLabel}>
+          <button
+            type="button"
+            className={styles.navButton}
+            onClick={onPrev}
+            aria-label={prevLabel}
+            title={prevLabel}
+          >
+            <ChevronLeftIcon />
+          </button>
+          <button
+            type="button"
+            className={styles.navButton}
+            onClick={onNext}
+            aria-label={nextLabel}
+            title={nextLabel}
+          >
+            <ChevronRightIcon />
+          </button>
+        </nav>
       </div>
 
-      <button
-        type="button"
-        className={styles.arrow}
-        onClick={onNext}
-        aria-label={nextLabel}
-      >
-        <ChevronRightIcon />
-      </button>
+      <h1 className={styles.title}>{title}</h1>
     </header>
   );
 };

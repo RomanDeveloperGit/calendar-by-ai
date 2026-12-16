@@ -35,9 +35,6 @@ export const clearYearFx = createEffect(async (year: number) => {
 });
 
 export const $daySummaries = createStore<Record<string, DaySummary>>({})
-  .on(daySummariesRequested, () => ({}))
-  .on(loadDaySummariesFx.doneData, (_, summaries) => summaries)
-  .on(loadDaySummariesFx.failData, () => ({}))
   .on(backupImported, () => ({}))
   .on(clearMonthFx.doneData, (state, { year, month }) => {
     const prefix = `${monthKeyPrefix(year, month)}-`;
@@ -79,6 +76,16 @@ sample({
   source: $summaryDateKeys,
   filter: (dateKeys) => dateKeys.length > 0,
   target: loadDaySummariesFx,
+});
+
+sample({
+  clock: loadDaySummariesFx.done,
+  source: $summaryDateKeys,
+  filter: (dateKeys, { params }) =>
+    dateKeys.length === params.length &&
+    dateKeys.every((dateKey, index) => dateKey === params[index]),
+  fn: (_, { result }) => result,
+  target: $daySummaries,
 });
 
 const errorMessage = (error: unknown, fallback: string) =>

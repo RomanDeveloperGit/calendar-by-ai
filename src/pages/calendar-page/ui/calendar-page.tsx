@@ -13,7 +13,7 @@ import {
 } from '@/entities/task';
 
 import { formatDateKey, parseDateKey } from '@/shared/lib';
-import { MONTH_DATE_PARAM } from '@/shared/router';
+import { dayRoute, MONTH_DATE_PARAM } from '@/shared/router';
 import { ConfirmButton } from '@/shared/ui';
 
 import {
@@ -111,6 +111,7 @@ export const CalendarPage = () => {
           <>
             <CalendarToolbar
               title={`${MONTH_LABELS[$calendar.month]} ${$calendar.year}`}
+              navLabel="Переход по месяцам"
               onPrev={() => {
                 clearDateParam();
                 prevPeriodClicked();
@@ -121,14 +122,16 @@ export const CalendarPage = () => {
               }}
               prevLabel="Предыдущий месяц"
               nextLabel="Следующий месяц"
-              actionLabel={`Показать все месяцы ${$calendar.year} года`}
-              onAction={() => {
+              zoomOutLabel="Год"
+              zoomOutAriaLabel={`Показать все месяцы ${$calendar.year} года`}
+              onZoomOut={() => {
                 clearDateParam();
                 zoomOutClicked();
               }}
             />
 
             <MonthGrid
+              key={`month-${$calendar.year}-${$calendar.month}`}
               cells={getMonthCells($calendar.year, $calendar.month)}
               today={today}
               selected={today}
@@ -143,6 +146,7 @@ export const CalendarPage = () => {
           <>
             <CalendarToolbar
               title={String($calendar.year)}
+              navLabel="Переход по годам"
               onPrev={() => {
                 clearDateParam();
                 prevPeriodClicked();
@@ -153,9 +157,13 @@ export const CalendarPage = () => {
               }}
               prevLabel="Предыдущий год"
               nextLabel="Следующий год"
+              zoomOutLabel="Сегодня"
+              zoomOutAriaLabel={`Открыть сегодняшний день, ${formatDayLabel(today)}`}
+              zoomOutTo={dayRoute(today)}
             />
 
             <YearStrip
+              key={`years-${$calendar.year}`}
               years={$yearRange}
               current={$calendar.year}
               todayYear={TODAY.year}
@@ -166,6 +174,7 @@ export const CalendarPage = () => {
             />
 
             <YearGrid
+              key={`months-${$calendar.year}`}
               year={$calendar.year}
               activeMonth={$calendar.year === TODAY.year ? TODAY.month : null}
               summaries={getMonthSummaries($calendar.year, $daySummaries)}

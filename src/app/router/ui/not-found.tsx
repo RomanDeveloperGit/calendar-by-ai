@@ -7,7 +7,7 @@ export const NotFoundPage = () => {
     <main>
       <h1>Page not found</h1>
       <p>The address may be outdated or mistyped.</p>
-      <Link to={ROUTES.home}>Go home</Link>
+      <Link to={ROUTES.calendar}>Go to calendar</Link>
     </main>
   );
 };

@@ -1,16 +1,20 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, redirect } from 'react-router';
 
 import { CalendarPage } from '@/pages/calendar-page';
 import { DayPage } from '@/pages/day-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 
 import { parseDateKey } from '@/shared/lib';
-import { DAY_ROUTE_PATTERN, ROUTES } from '@/shared/router';
+import { DAY_ROUTE_PATTERN, dayRoute, ROUTES } from '@/shared/router';
 
 export const router = createBrowserRouter(
   [
     {
-      path: ROUTES.home,
+      path: ROUTES.index,
+      loader: () => redirect(dayRoute(new Date())),
+    },
+    {
+      path: ROUTES.calendar,
       element: <CalendarPage />,
     },
     {

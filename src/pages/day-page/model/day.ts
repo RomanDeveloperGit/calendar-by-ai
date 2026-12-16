@@ -5,6 +5,8 @@ import { backupImported, sortTasks, taskStorage } from '@/entities/task';
 
 import { notify } from '@/shared/ui';
 
+import { formatDayTitle } from '../lib/day';
+
 export type DayState =
   | { status: 'pending'; dateKey: string }
   | { status: 'success'; dateKey: string; tasks: Task[] }
@@ -207,12 +209,6 @@ export const $saveError = createStore<string | null>(null)
     toMessage(error, 'Не удалось сохранить дело'),
   );
 
-export const $movedTask = createStore<TaskMoved | null>(null)
-  .on(pageMounted, () => null)
-  .on(pageLeft, () => null)
-  .on(clearDayFx.doneData, () => null)
-  .on(updateTaskFx.doneData, (_, { moved }) => moved);
-
 sample({
   clock: pageMounted,
   target: loadDayFx,
@@ -290,7 +286,7 @@ sample({
     moved
       ? {
           kind: 'success' as const,
-          message: 'Дело перенесено на другой день',
+          message: `Дело перенесено на ${formatDayTitle(moved.toDateKey)}`,
         }
       : { kind: 'success' as const, message: 'Дело обновлено' },
   target: notify,
