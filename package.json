@@ -1,7 +1,7 @@
 {
   "name": "https://romandevelopergit.github.io/calendar-by-ai/",
   "description": "Starter template for React frontends: React Router, Effector, Ky, Zod",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
